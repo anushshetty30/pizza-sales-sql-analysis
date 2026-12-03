@@ -1,4 +1,3 @@
-*/
 /*---------------------------Creating DB----------------------------------------------------*/
 
 CREATE DATABASE IF NOT EXISTS Pizza_Sales_Analysis;
