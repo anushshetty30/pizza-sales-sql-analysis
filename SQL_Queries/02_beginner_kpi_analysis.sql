@@ -14,8 +14,10 @@ FROM pizza_sales
 Select Sum(quantity) as total_pizzas 
 from pizza_sales
 
+-- =========================================================
 -- 3. Total Orders
 -- Calculate the total number of unique orders placed during the entire period.
+-- =========================================================
 
 Select Count(distinct order_id) as unique_orders 
 from pizza_sales
