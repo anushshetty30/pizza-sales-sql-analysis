@@ -56,3 +56,19 @@ group by pizza_category
 select pizza_size, sum(total_price) as total_price_per_size
 from pizza_sales
 group by pizza_size
+
+-- =========================================================
+-- 8. Pizza Size Performance
+-- For each pizza size, calculate:
+-- - Total Revenue
+-- - Total Quantity Sold
+-- - Total Unique Orders
+-- Identify the best-performing pizza size based on overall sales performance.
+-- =========================================================
+  
+select pizza_size, sum(total_price) as total_revenue_per_size,
+sum(quantity) as total_quantity_per_size,
+count(distinct order_id) as unique_order_per_size
+from pizza_sales
+group by pizza_size
+order by total_revenue_per_size desc
