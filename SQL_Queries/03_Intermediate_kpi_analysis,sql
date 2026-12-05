@@ -33,3 +33,16 @@ case when highest_rank = 1 then 'Highest Orders'
 from total_sales
 where highest_rank = 1 or lowest_rank = 1
 order by total_orders desc
+
+-- ============================================================
+-- 11. Monthly Revenue Trend
+-- Calculate the total revenue generated for each month.
+-- Identify the month with the highest revenue.
+-- ============================================================
+
+select date_format(order_date, '%Y-%m') as order_month,
+sum(total_price) as total_revenue
+from pizza_sales
+group by date_format(order_date, '%Y-%m')
+order by total_revenue desc
+limit 1
