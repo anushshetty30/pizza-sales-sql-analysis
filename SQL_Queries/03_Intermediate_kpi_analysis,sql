@@ -1,6 +1,8 @@
+-- =========================================================
 -- 9. Daily Trend of Total Orders
 -- Calculate the total number of orders for each day of the week.
 -- Identify the day with the highest number of orders.
+-- =========================================================
 
 select dayname(order_date) as Day_of_week,
 count(distinct order_id) as total_orders
