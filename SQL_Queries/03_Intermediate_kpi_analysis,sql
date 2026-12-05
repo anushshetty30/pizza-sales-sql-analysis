@@ -9,3 +9,27 @@ count(distinct order_id) as total_orders
 from pizza_sales
 group by dayname(order_date)
 order by total_orders desc
+
+
+-- ============================================================
+-- 10. Monthly Trend of Total Orders
+-- Calculate the total number of unique orders for each month.
+-- Identify the month(s) with the highest and lowest order volume.
+-- Handle ties when multiple months have the same order volume.
+-- ============================================================
+
+with total_sales as (
+select date_format(order_date, '%Y-%m') as order_month,
+count(distinct order_Id) as total_orders,
+dense_rank() over (order by count(distinct order_Id) desc) as highest_rank,
+dense_rank() over (order by count(distinct order_Id)) as lowest_rank
+from pizza_sales
+group by date_format(order_date, '%Y-%m')
+)
+select order_month, total_orders,
+case when highest_rank = 1 then 'Highest Orders'
+	 when lowest_rank = 1 then 'Lowest Orders'
+     end as Order_Rankings
+from total_sales
+where highest_rank = 1 or lowest_rank = 1
+order by total_orders desc
