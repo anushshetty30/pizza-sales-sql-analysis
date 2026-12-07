@@ -63,6 +63,7 @@ from pizza_sales
 SELECT
     pizza_category,
     SUM(total_price) AS revenue,
+	SUM(SUM(total_price)) OVER () as total_revenue,
     SUM(total_price) * 100.0 / SUM(SUM(total_price)) OVER () AS revenue_percentage
 FROM pizza_sales
 GROUP BY pizza_category;
