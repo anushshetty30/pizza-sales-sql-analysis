@@ -64,6 +64,29 @@ SELECT
     pizza_category,
     SUM(total_price) AS revenue,
 	SUM(SUM(total_price)) OVER () as total_revenue,
-    SUM(total_price) * 100.0 / SUM(SUM(total_price)) OVER () AS revenue_percentage
+    Round(SUM(total_price) * 100.0 / SUM(SUM(total_price)) OVER (),2) AS revenue_percentage
 FROM pizza_sales
 GROUP BY pizza_category;
+
+-- ============================================================
+-- 13. Percentage of Sales by Pizza Size
+-- Calculate the percentage contribution of each pizza size to total revenue.
+-- ============================================================
+
+select sum(total_price) as total_revenue,
+round(sum(case when pizza_size = 'S' then total_price else 0 end) * 100 / sum(total_price),2) as Small_sales_percentage,
+round(sum(case when pizza_size = 'M' then total_price else 0 end) * 100 / sum(total_price),2) as Medium_revenue_percentage,
+round(sum(case when pizza_size = 'L' then total_price else 0 end) * 100 / sum(total_price),2) as Large_revenue_percentage,
+round(sum(case when pizza_size = 'XL' then total_price else 0 end) * 100 / sum(total_price),2) as Extra_Large_revenue_percentage,
+round(sum(case when pizza_size = 'XXL' then total_price else 0 end) * 100 / sum(total_price),2) as Double_Extra_Large_revenue_percentage
+from pizza_sales
+
+OR 
+
+SELECT
+    pizza_size,
+    SUM(total_price) AS revenue,
+    SUM(SUM(total_price)) OVER () as total_revenue,
+    Round(SUM(total_price) * 100.0 / SUM(SUM(total_price)) OVER (),2) AS revenue_percentage
+FROM pizza_sales
+GROUP BY pizza_size;
