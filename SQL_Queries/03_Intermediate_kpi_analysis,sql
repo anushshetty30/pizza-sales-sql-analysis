@@ -111,3 +111,23 @@ select order_date, total_orders, total_pizzas,
 avg(total_orders) over () as avg_order_per_day,
 avg(total_pizzas) over () as avg_pizza_per_day
 from daily_sales
+
+-- ============================================================
+-- 15. Daily Orders Served
+-- Calculate the number of unique orders served each day.
+-- Identify the busiest and slowest days based on order volume.
+-- ============================================================
+
+with order_per_day as (
+select order_date, count(distinct order_id) as total_unique_orders,
+rank () over (order by count(distinct order_id) desc) as highest_rank,
+rank () over (order by count(distinct order_id) asc) as lowest_rank
+from pizza_sales
+group by order_date
+)
+select order_date, total_unique_orders,
+case when highest_rank = 1 then 'Busiest Day'
+	 when lowest_rank = 1 then 'Slowest Day'
+     end as Ranking_Days
+from order_per_day
+where highest_rank = 1 or lowest_rank = 1
