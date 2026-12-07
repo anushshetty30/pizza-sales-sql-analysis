@@ -131,3 +131,14 @@ case when highest_rank = 1 then 'Busiest Day'
      end as Ranking_Days
 from order_per_day
 where highest_rank = 1 or lowest_rank = 1
+
+-- ============================================================
+-- 16. Busiest Operating Hours
+-- Analyze order_time and determine the busiest hours of operation based on the number of unique orders.
+-- ============================================================
+
+select hour(order_time) as order_hour,  count(distinct order_id) as total_orders_per_hour
+from pizza_sales
+group by hour(order_time)
+order by total_orders_per_hour desc
+limit 1
