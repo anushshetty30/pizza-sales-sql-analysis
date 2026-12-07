@@ -90,3 +90,24 @@ SELECT
     Round(SUM(total_price) * 100.0 / SUM(SUM(total_price)) OVER (),2) AS revenue_percentage
 FROM pizza_sales
 GROUP BY pizza_size;
+
+-- ============================================================
+-- 14. Average Orders and Pizzas per Day
+-- For each day, calculate:
+-- - Total Orders
+-- - Total Pizzas Sold
+-- Then calculate:
+-- - Average Orders per Day
+-- - Average Pizzas Sold per Day
+-- ============================================================
+
+with daily_sales as (
+	select order_date, count(distinct order_id) as total_orders,
+	sum(quantity) as total_pizzas
+	from pizza_sales
+	group by order_date
+)
+select order_date, total_orders, total_pizzas,
+avg(total_orders) over () as avg_order_per_day,
+avg(total_pizzas) over () as avg_pizza_per_day
+from daily_sales
