@@ -10,7 +10,6 @@ from pizza_sales
 group by dayname(order_date)
 order by total_orders desc
 
-
 -- ============================================================
 -- 10. Monthly Trend of Total Orders
 -- Calculate the total number of unique orders for each month.
