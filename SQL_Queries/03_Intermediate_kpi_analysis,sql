@@ -142,3 +142,19 @@ from pizza_sales
 group by hour(order_time)
 order by total_orders_per_hour desc
 limit 1
+
+-- ============================================================
+-- 17. Peak Ordering Hour by Day
+-- For each day of the week, identify the hour with the highest number of unique orders.
+-- ============================================================
+
+with orders_per_day as (
+select dayname(order_date) as Order_Day, hour(order_time) as Order_Hour, count(distinct order_id) as total_orders,
+rank() over (Partition by dayname(order_date) order by count(distinct order_id) desc) as rn
+from pizza_sales
+group by dayname(order_date), hour(order_time)
+)
+select Order_Day, Order_Hour, total_orders
+from orders_per_day
+where rn = 1
+order by total_orders desc
