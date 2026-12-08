@@ -158,3 +158,14 @@ select Order_Day, Order_Hour, total_orders
 from orders_per_day
 where rn = 1
 order by total_orders desc
+
+-- ============================================================
+-- 18. Top 10 Pizzas by Revenue
+-- Find the top 10 pizzas generating the highest total revenue.
+-- ============================================================
+
+select pizza_name, sum(total_price) as total_revenue
+from pizza_sales
+group by pizza_name
+order by total_revenue desc
+limit 10
