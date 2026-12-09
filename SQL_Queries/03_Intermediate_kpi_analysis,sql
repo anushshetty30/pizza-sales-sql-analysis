@@ -169,3 +169,14 @@ from pizza_sales
 group by pizza_name
 order by total_revenue desc
 limit 10
+
+-- ============================================================
+-- 19. Top 10 Pizzas by Quantity Sold
+-- Find the top 10 pizzas based on total quantity sold.
+-- ============================================================
+
+select pizza_name, sum(quantity) as pizzas_sold
+from pizza_sales
+group by pizza_name
+order by pizzas_sold desc
+limit 10
