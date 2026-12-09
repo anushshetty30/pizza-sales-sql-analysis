@@ -180,3 +180,14 @@ from pizza_sales
 group by pizza_name
 order by pizzas_sold desc
 limit 10
+
+-- ============================================================
+-- 20. Top 10 Pizzas by Number of Orders
+-- Find the top 10 pizzas based on the number of unique orders containing each pizza.
+-- ============================================================
+
+select pizza_name, count(distinct order_id) as total_orders
+from pizza_sales
+group by pizza_name
+order by total_orders desc
+limit 10
