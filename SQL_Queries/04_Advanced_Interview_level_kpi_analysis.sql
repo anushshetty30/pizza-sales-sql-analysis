@@ -83,3 +83,51 @@ select month_date, pizza_category, total_revenue, previous_month,
 total_revenue - previous_month as Mom_changes,
 round(((total_revenue - previous_month) / previous_month) * 100,1) as MoM_percentage
 from MoM_sales
+
+-- =========================================================
+-- 25. Pizza Performance Segmentation
+-- Classify each pizza into one of the following four performance segments:
+-- - High Volume + High Revenue
+-- - High Volume + Low Revenue
+-- - Low Volume + High Revenue
+-- - Low Volume + Low Revenue
+-- Define appropriate business thresholds for:
+-- - High Volume
+-- - Low Volume
+-- - High Revenue
+-- - Low Revenue
+-- =========================================================
+
+WITH pizza_performance AS (
+    SELECT 
+        pizza_name,
+        SUM(total_price) AS total_revenue,
+        SUM(quantity) AS total_quantity
+    FROM pizza_sales
+    GROUP BY pizza_name
+),
+avg_pizza as (
+   select pizza_name,
+    total_revenue,
+    total_quantity,
+    AVG(total_revenue) OVER () AS average_revenue,
+    AVG(total_quantity) OVER () AS average_quantity
+FROM pizza_performance
+)
+select pizza_name, total_revenue, total_quantity, average_revenue, average_quantity,
+CASE 
+    WHEN total_quantity >= average_quantity
+    And total_revenue >= average_revenue 
+    THEN 'High Volume + High Revenue'
+
+    WHEN total_quantity >= average_quantity
+    And total_revenue < average_revenue
+    THEN 'High Volume + Low Revenue'
+    
+    WHEN total_quantity < average_quantity
+    And total_revenue >= average_revenue
+    THEN 'Low Volume + High Revenue'
+    
+    Else 'Low Volume + Low Revenue'
+END as performance_segment
+from avg_pizza
