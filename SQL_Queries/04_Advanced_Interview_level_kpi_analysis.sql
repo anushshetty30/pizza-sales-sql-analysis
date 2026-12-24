@@ -44,3 +44,18 @@ from pizza_analysis
 where rn_revenue <= 5 or
 rn_quantity <= 5 or
 rn_orders <= 5
+
+-- 23. Top 3 Pizzas in Each Category
+-- For every pizza category, find the top 3 pizzas based on total revenue.
+-- Include ties where applicable.
+
+with pizza_revenue as (
+	select sum(total_price) as total_revenue, pizza_name_id, pizza_category,
+	dense_rank () over (Partition by pizza_category order by sum(total_price) desc) as pizza_rank
+	from pizza_sales
+	group by pizza_name_id, pizza_category
+)
+select pizza_name_id, pizza_category, total_revenue
+from pizza_revenue
+where pizza_rank <= 3
+order by pizza_category, pizza_rank
