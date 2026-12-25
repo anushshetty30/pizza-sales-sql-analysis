@@ -149,3 +149,38 @@ select pizza_name, pizza_revenue, total_sales,
 round((pizza_revenue * 100 / total_sales),2) as revenue_percentage,
 round(sum(pizza_revenue) over () * 100 / total_sales,2) as top_10_percentage
 from total_revenue
+
+-- =========================================================
+-- 27. Pizza Pricing Analysis
+-- For every pizza, calculate:
+-- - Average Selling Price
+-- - Total Quantity Sold
+-- - Total Revenue
+-- - Number of Unique Orders
+-- Identify pizzas with high sales volume but relatively low revenue.
+-- =========================================================
+	
+with pizza_performance as (
+	select pizza_name,
+	avg(unit_price) as avg_selling_price,
+	sum(quantity) as total_pizzas_sold,
+	sum(total_price) as total_revenue,
+	count(distinct order_id) as unique_orders
+	from pizza_sales
+	group by pizza_name
+),
+avg_pizza_performance as (
+	select pizza_name, avg_selling_price, total_pizzas_sold, total_revenue, unique_orders,
+	avg(total_pizzas_sold) over () as avg_pizza_sold,
+	avg(total_revenue) over () as avg_revenue
+	from pizza_performance
+)
+select pizza_name, avg_selling_price, total_pizzas_sold, total_revenue, unique_orders,
+case when total_pizzas_sold >= avg_pizza_sold
+and total_revenue < avg_revenue
+then 'High Volume + Low Revenue'
+ELSE 'Other'
+end as performance
+from avg_pizza_performance
+where total_pizzas_sold >= avg_pizza_sold
+and total_revenue < avg_revenue
