@@ -184,3 +184,42 @@ end as performance
 from avg_pizza_performance
 where total_pizzas_sold >= avg_pizza_sold
 and total_revenue < avg_revenue
+
+-- =========================================================
+-- 28. Day-of-Week + Category Analysis
+-- For each day of the week, calculate:
+-- - Total Orders
+-- - Total Revenue
+-- - Best-Performing Pizza Category
+-- Identify purchasing patterns across different days of the week.
+-- =========================================================
+
+with daily_summary as (
+	select date_format(order_date,'%W') as weekdays,
+	count(distinct order_id) as total_orders,
+	sum(total_price) as total_revenue
+	from pizza_sales
+	group by date_format(order_date,'%W')
+),
+category_analysis as (
+	select date_format(order_date,'%W') as weekdays,
+	pizza_category as best_category, 
+	rank() over(Partition by date_format(order_date,'%W') order by sum(total_price) desc) as best_rank
+	from pizza_sales
+	group by weekdays, pizza_category
+)
+select ds.weekdays, total_orders, total_revenue, best_category
+from daily_summary ds 
+join category_analysis cp
+on ds.weekdays = cp.weekdays
+where best_rank = 1
+ORDER BY FIELD(
+    ds.weekdays,
+    'Monday',
+    'Tuesday',
+    'Wednesday',
+    'Thursday',
+    'Friday',
+    'Saturday',
+    'Sunday'
+)
